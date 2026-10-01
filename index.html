@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Lorong Waktu: Petualangan Sejarah Dunia</title>
+  <meta name="description" content="Game platformer edukasi: lompat melintasi Mesir Kuno, Romawi, dan Eropa Abad Pertengahan sambil mengumpulkan artefak dan fakta sejarah.">
+  <meta name="theme-color" content="#170f2e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lorong Waktu">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" aria-label="Area permainan Lorong Waktu"></canvas>
+    <div id="overlay" hidden></div>
+    <button id="mute" type="button" aria-label="Suara (M)" title="Suara (M)">🔊</button>
+    <div id="touch" aria-hidden="true">
+      <div class="pad">
+        <button type="button" data-key="left">◀</button>
+        <button type="button" data-key="right">▶</button>
+      </div>
+      <button type="button" data-key="jump" class="jump">▲</button>
+    </div>
+  </main>
+  <div id="rotate">Putar ponselmu ke mode landscape untuk bermain.</div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    // offline support + "Add to Home Screen"; service workers only run on https / localhost
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
+
+

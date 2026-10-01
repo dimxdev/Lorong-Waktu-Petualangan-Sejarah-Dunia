@@ -1,0 +1,330 @@
+:root {
+  --ink: #170f2e;
+  --panel: #20163f;
+  --panel-2: #2b1f55;
+  --gold: #f4c24e;
+  --gold-soft: #ffe39a;
+  --cyan: #62e6ff;
+  --text: #f3eefc;
+  --muted: #b9aedb;
+  --bad: #ff6b7d;
+  --good: #6be28f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0a0614;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none; /* no pull-to-refresh while playing */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh; /* phones: 100vh includes the browser's address bar, 100dvh does not */
+}
+
+/* the whole game is a 16:9 stage; sizes inside use cqw so everything scales with it */
+#stage {
+  position: relative;
+  width: min(100vw, 100vh * 16 / 9);
+  width: min(100vw, 100dvh * 16 / 9); /* browsers without dvh keep the line above */
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 0 6cqw rgba(98, 230, 255, 0.12);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- overlay (menus, fact cards, quiz) ---------- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(14, 8, 32, 0.55), rgba(8, 4, 20, 0.88));
+  padding: 2cqw;
+}
+#overlay[hidden] { display: none; }
+
+.card {
+  width: min(66cqw, 100%);
+  max-height: 94%;
+  overflow: auto;
+  padding: 2.6cqw 3cqw;
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 0.25cqw solid var(--gold);
+  border-radius: 1.4cqw;
+  box-shadow: 0 1.4cqw 5cqw rgba(0, 0, 0, 0.6), inset 0 0 0 0.25cqw rgba(255, 227, 154, 0.18);
+  font-size: 1.55cqw;
+  line-height: 1.5;
+  text-align: center;
+  animation: pop 0.22s ease-out;
+}
+
+@keyframes pop {
+  from { transform: translateY(1.2cqw) scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-0.8cqw); }
+  75% { transform: translateX(0.8cqw); }
+}
+.card.shake { animation: shake 0.28s ease-in-out; }
+
+.kicker {
+  margin: 0 0 0.5cqw;
+  font-size: 1.15cqw;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+h1, h2 {
+  margin: 0 0 1cqw;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gold-soft);
+  line-height: 1.15;
+  text-shadow: 0 0.2cqw 0 rgba(0, 0, 0, 0.45);
+}
+h1 { font-size: 5.2cqw; letter-spacing: 0.08em; }
+h2 { font-size: 2.7cqw; }
+
+p { margin: 0 0 1cqw; }
+.lead { color: var(--text); }
+.muted { color: var(--muted); font-size: 1.3cqw; }
+
+.badge {
+  display: inline-block;
+  margin-bottom: 0.9cqw;
+  padding: 0.25cqw 1.2cqw;
+  border-radius: 99cqw;
+  background: rgba(244, 194, 78, 0.16);
+  border: 0.15cqw solid var(--gold);
+  color: var(--gold-soft);
+  font-weight: 700;
+  font-size: 1.35cqw;
+  letter-spacing: 0.05em;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2.1cqw;
+  padding: 0.1cqw 0.7cqw;
+  margin: 0 0.15cqw;
+  border-radius: 0.5cqw;
+  background: #0f0a22;
+  border: 0.14cqw solid #4b3d85;
+  border-bottom-width: 0.3cqw;
+  font: 700 1.15cqw/1.5 ui-monospace, Consolas, monospace;
+  color: var(--gold-soft);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6cqw 1.8cqw;
+  margin: 1.2cqw 0 1.6cqw;
+  color: var(--muted);
+  font-size: 1.25cqw;
+}
+
+.actions, .eras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8cqw;
+  margin-top: 1cqw;
+}
+
+.btn {
+  appearance: none;
+  border: 0.2cqw solid var(--gold);
+  border-radius: 0.9cqw;
+  padding: 0.8cqw 2cqw;
+  background: linear-gradient(180deg, #ffd873, #e9a92f);
+  color: #2a1a05;
+  font: 800 1.55cqw/1.2 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 0.4cqw 0 #9a6a14, 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s, filter 0.15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(0.25cqw); box-shadow: 0 0.15cqw 0 #9a6a14; }
+.btn small { margin-left: 0.7cqw; font-weight: 600; opacity: 0.65; }
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-color: #5a4a96;
+  box-shadow: none;
+  font-size: 1.25cqw;
+  padding: 0.55cqw 1.3cqw;
+}
+.btn.ghost:hover { border-color: var(--gold); }
+
+.best { margin: 1.4cqw 0 0; color: var(--muted); font-size: 1.25cqw; }
+
+/* fact card */
+.fact-title { font-size: 2.6cqw; }
+.fact-text { font-size: 1.7cqw; max-width: 52cqw; margin: 0 auto 1.4cqw; }
+
+/* quiz */
+.options { display: grid; gap: 0.9cqw; margin: 1.3cqw auto 0.4cqw; max-width: 46cqw; }
+.option {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  width: 100%;
+  padding: 0.9cqw 1.4cqw;
+  border-radius: 0.9cqw;
+  border: 0.2cqw solid #5a4a96;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 600 1.6cqw/1.25 inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover:not(:disabled) { border-color: var(--gold); background: rgba(244, 194, 78, 0.12); }
+.option .num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 50%;
+  background: #0f0a22;
+  color: var(--gold-soft);
+  font-weight: 800;
+  flex: none;
+}
+.option.wrong { border-color: var(--bad); color: var(--bad); text-decoration: line-through; opacity: 0.7; cursor: default; }
+.hint { color: var(--bad); font-size: 1.35cqw; margin: 0.9cqw 0 0; }
+
+/* results */
+.stars { font-size: 4cqw; letter-spacing: 0.4cqw; color: var(--gold); margin: 0.2cqw 0 0.6cqw; text-shadow: 0 0.3cqw 0 rgba(0, 0, 0, 0.4); }
+.stars .off { color: #4a3d78; }
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 3cqw;
+  margin: 0.4cqw 0 1.2cqw;
+  font-size: 1.5cqw;
+}
+.stats b { display: block; font-size: 2.4cqw; color: var(--gold-soft); }
+
+.card, .journal {
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a96 transparent;
+}
+
+.journal {
+  list-style: none;
+  margin: 0.4cqw auto 1.2cqw;
+  padding: 0;
+  max-width: 50cqw;
+  max-height: 17cqw;
+  overflow: auto;
+  text-align: left;
+  font-size: 1.35cqw;
+}
+.journal li {
+  display: flex;
+  gap: 1.2cqw;
+  padding: 0.4cqw 0;
+  border-bottom: 0.1cqw solid rgba(255, 255, 255, 0.1);
+}
+.journal .yr { flex: none; width: 8cqw; color: var(--gold); font-weight: 700; }
+
+/* ---------- small controls ---------- */
+#mute {
+  position: absolute;
+  right: 1.2cqw;
+  bottom: 1.2cqw;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
+  border: 0.15cqw solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 10, 34, 0.6);
+  color: #fff;
+  font-size: 1.6cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#touch {
+  display: none;
+  position: absolute;
+  inset: auto 0 1.5cqw 0;
+  padding: 0 2cqw;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+#touch .pad { display: flex; gap: 1.6cqw; }
+#touch button {
+  pointer-events: auto;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  border: 0.3cqw solid rgba(255, 255, 255, 0.45);
+  background: rgba(15, 10, 34, 0.5);
+  color: #fff;
+  font-size: 3.6cqw;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#touch button.on { background: rgba(244, 194, 78, 0.55); }
+#touch .jump { width: 11cqw; height: 11cqw; }
+
+.touch-only { display: none; }
+
+@media (pointer: coarse) {
+  #touch { display: flex; }
+  #mute { top: 6.6cqw; bottom: auto; } /* just below the HUD */
+  .touch-only { display: block; }
+  /* keyboard hints mean nothing on a phone */
+  .controls, .btn small { display: none; }
+}
+
+/* the stage is 16:9, so a phone held upright only gets a thin strip: ask to rotate */
+#rotate { display: none; }
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    padding: 8vw;
+    background: #0a0614;
+    color: var(--gold-soft);
+    font: 700 5.5vw/1.4 Georgia, serif;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.shake { animation: none; }
+}
