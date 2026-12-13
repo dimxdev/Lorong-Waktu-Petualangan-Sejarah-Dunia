@@ -8,6 +8,16 @@ Game platformer edukasi di browser. Kamu menjelajahi tiga zaman sejarah dunia, m
 | 2. Romawi Kuno | 753 SM – 476 M | Angsa (ingat angsa penyelamat Capitolium) |
 | 3. Eropa Abad Pertengahan | 1066 – 1450 M | Tikus (pembawa Maut Hitam) |
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/lorong-waktu-1.webp" width="100%" alt="Lorong Waktu" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/lorong-waktu-2.webp" width="49%" alt="Lorong Waktu" />
+  <img src="docs/screenshots/lorong-waktu-3.webp" width="49%" alt="Lorong Waktu" />
+</p>
+
 ## Cara main
 
 Buka `index.html` di browser (klik dua kali sudah cukup). Kalau mau lewat server lokal:
