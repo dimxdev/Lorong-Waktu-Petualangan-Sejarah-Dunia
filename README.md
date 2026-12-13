@@ -1,14 +1,18 @@
+**English** | [Bahasa Indonesia](README.id.md)
+
 # Lorong Waktu: Petualangan Sejarah Dunia
 
-Game platformer edukasi di browser. Kamu menjelajahi tiga zaman sejarah dunia, mengumpulkan artefak yang membuka kartu fakta, menghindari (atau menginjak) musuh, lalu menjawab satu kuis di Gerbang Waktu untuk lanjut ke zaman berikutnya.
+Lorong Waktu is an educational platformer that runs in the browser. The player travels through three eras of world history, collects artifacts that unlock fact cards, avoids or stomps enemies that belong to each era, and answers one quiz question at the Time Gate to move on to the next era. The game text is in Indonesian.
 
-| Zaman | Periode | Musuh |
-| --- | --- | --- |
-| 1. Mesir Kuno | ± 3100 – 30 SM | Kumbang scarab |
-| 2. Romawi Kuno | 753 SM – 476 M | Angsa (ingat angsa penyelamat Capitolium) |
-| 3. Eropa Abad Pertengahan | 1066 – 1450 M | Tikus (pembawa Maut Hitam) |
+It is written in plain JavaScript with HTML5 Canvas and has no build step: sound effects are synthesized with the Web Audio API, so there are no audio files. It is a PWA with a service worker, so it can be installed on a phone and played offline after the first visit.
 
-## Tampilan
+| Era | Period | Enemy |
+|---|---|---|
+| 1. Ancient Egypt | approx. 3100 to 30 BCE | Scarab beetle |
+| 2. Ancient Rome | 753 BCE to 476 CE | Goose (a nod to the geese that saved the Capitoline) |
+| 3. Medieval Europe | 1066 to 1450 CE | Rat (carrier of the Black Death) |
+
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/lorong-waktu-1.webp" width="100%" alt="Lorong Waktu" />
@@ -18,69 +22,71 @@ Game platformer edukasi di browser. Kamu menjelajahi tiga zaman sejarah dunia, m
   <img src="docs/screenshots/lorong-waktu-3.webp" width="49%" alt="Lorong Waktu" />
 </p>
 
-## Cara main
+## Features
 
-Buka `index.html` di browser (klik dua kali sudah cukup). Kalau mau lewat server lokal:
+- Three levels, one per era, each with four artifacts that unlock fact cards and checkpoints along the way.
+- Era-specific enemies that can be avoided or stomped.
+- A quiz question at the Time Gate at the end of each level.
+- Variable-height jump (hold the key for a higher jump).
+- Pause, sound toggle, and a high score saved in the browser (`localStorage`).
+- Keyboard controls on desktop and on-screen buttons that appear automatically on touch devices.
+- Installable PWA with offline play.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `Left` `Right` or `A` `D` | Move |
+| `Space`, `Up`, or `W` | Jump (hold for a higher jump, land on an enemy to defeat it) |
+| `P` / `Esc` | Pause |
+| `M` | Sound on/off |
+| `1` `2` `3` | In the menu: go straight to an era. In the quiz: choose an answer |
+
+## Project structure
+
+```
+index.html, style.css   Page, menu, fact cards, quiz
+js/levels.js            Level data, artifacts, historical facts, quizzes
+js/game.js              Game engine (physics, enemies, drawing, screens)
+js/audio.js             Synthesized sound effects (no audio files)
+manifest.webmanifest    Home screen install and fullscreen on phones
+sw.js                   Service worker for offline play after the first visit
+icons/, favicon.ico     Favicons and install icons
+assets/                 Ready-to-use images (transparent PNG / JPG)
+assets/raw/             Original images generated with Gemini
+tools/process_assets.py Removes the magenta background and resizes images
+tools/make_icons.py     Regenerates all icons and favicons
+tools/accept_save_dialog.ps1  Presses Save automatically when downloading images from Gemini
+```
+
+## Getting started
+
+Open `index.html` in a browser, or serve the folder locally:
 
 ```bash
 python -m http.server 8000
 ```
 
-lalu buka http://localhost:8000.
+Then open http://localhost:8000. No install step and no environment variables are needed.
 
-| Tombol | Fungsi |
-| --- | --- |
-| `←` `→` atau `A` `D` | Bergerak |
-| `Spasi`, `↑` atau `W` | Lompat (tahan untuk lompat lebih tinggi, injak musuh untuk mengalahkannya) |
-| `P` / `Esc` | Jeda |
-| `M` | Suara hidup/mati |
-| `1` `2` `3` | Di menu: langsung ke zaman tertentu. Di kuis: pilih jawaban |
+### Editing levels
 
-Di layar sentuh tombol bermain muncul otomatis. Skor tertinggi disimpan di browser.
+All levels are in `js/levels.js`. The layout rules used: gaps up to 150 px, height difference between ledges up to 100 px, and a tall ledge should end at least about 120 px before the edge of a gap so a player jumping down does not fall in.
 
-## Struktur
+### Assets
 
-```
-index.html, style.css   halaman, menu, kartu fakta, kuis
-js/levels.js            data level, artefak, fakta sejarah, kuis
-js/game.js              mesin permainan (fisika, musuh, gambar, layar-layar)
-js/audio.js             efek suara sintetis (tanpa file audio)
-manifest.webmanifest    "Add to Home Screen" dan layar penuh di HP
-sw.js                   service worker: game tetap bisa dimainkan offline setelah kunjungan pertama
-favicon.ico             ikon tab browser (16/32/48 px)
-icons/favicon.svg       ikon tab versi vektor (dipakai browser modern)
-icons/icon-*.png        ikon saat game dipasang di HP/PC; apple-touch-icon.png untuk iPhone
-icons/lorong-waktu.ico  ikon untuk shortcut desktop Windows
-assets/                 gambar siap pakai (PNG transparan / JPG)
-assets/raw/             gambar asli hasil generate Gemini
-tools/process_assets.py menghapus background magenta dan mengubah ukuran gambar
-tools/make_icons.py     membuat ulang semua ikon dan favicon (jalankan: python tools/make_icons.py)
-tools/accept_save_dialog.ps1  menekan Save otomatis saat mengunduh gambar dari Gemini
-```
-
-## Deploy ke Vercel (gratis)
-
-Tidak ada build step: Vercel cukup menyajikan file statis di folder ini.
-
-1. **Lewat GitHub:** `git init`, commit, push ke repo baru, lalu "Add New Project" di vercel.com dan pilih repo itu. Biarkan Framework Preset = *Other*, kosongkan Build Command, dan Output Directory dibiarkan default.
-2. **Atau lewat CLI:** jalankan `npx vercel` di folder ini (login lewat browser), lalu `npx vercel --prod`.
-
-`.vercelignore` mencegah `assets/raw` (±18 MB), `tools`, dan README ikut terunggah saat deploy lewat CLI. Kalau file-file itu tetap ikut terunggah (misalnya lewat GitHub), tidak masalah: file itu hanya terkirim ke pemain kalau ada yang memintanya langsung. Jika tidak ingin menyimpannya di repo, tambahkan `assets/raw/` ke `.gitignore`.
-
-Setelah itu buka URL-nya di HP (mode landscape). Di Chrome Android pilih menu ⋮ → *Install app* / *Add to Home screen*, di iPhone Safari pilih Share → *Add to Home Screen*, supaya main layar penuh dan bisa offline.
-
-Kalau kamu menambah atau mengganti nama file gambar/skrip, perbarui daftar `CORE` di `sw.js` supaya mode offline tetap lengkap.
-
-## Menambah atau mengubah level
-
-Semua level ada di `js/levels.js`. Aturan tata letak yang dipakai: jurang maksimal 150 px, selisih tinggi antar-ledge maksimal 100 px, dan ledge yang tinggi sebaiknya berakhir minimal ±120 px sebelum tepi jurang supaya pemain yang melompat turun tidak jatuh.
-
-## Aset gambar
-
-Semua gambar dibuat dengan Gemini bergaya pixel art 16-bit. Sprite dibuat di atas latar magenta polos, lalu `tools/process_assets.py` memotong latar dan memperkecil ukurannya:
+The images use a 16-bit pixel-art style generated with Gemini. Sprites are made on a plain magenta background, then `tools/process_assets.py` removes the background and shrinks them. Put new images in `assets/raw/` under the file names listed in the script, then run:
 
 ```bash
 python tools/process_assets.py
 ```
 
-Taruh gambar baru di `assets/raw/` dengan nama yang sama dengan daftar di skrip (misalnya `player.jpeg`), lalu jalankan perintah di atas.
+If you add or rename image or script files, update the `CORE` list in `sw.js` so offline mode stays complete.
+
+### Deploying
+
+There is no build step, so any static host works (the project was prepared for Vercel). On Vercel, leave Framework Preset as Other and the build command empty. `.vercelignore` keeps `assets/raw`, `tools`, and the README out of CLI deployments.
+
+## Context
+
+Personal project, started in October 2026.
